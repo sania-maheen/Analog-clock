@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f0f0f0;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .clock {
+            width: 300px;
+            height: 300px;
+            border: 20px solid black;
+            border-radius: 50%;
+            position: relative;
+            background: white;
+        }
+
+        .clock-face {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hand {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-origin: 0% 50%;
+            background: black;
+        }
+
+        .hour-hand { width: 80px; height: 6px; }
+        .minute-hand { width: 110px; height: 4px; }
+        .second-hand { width: 120px; height: 2px; background: red; }
+
+        .number {
+            position: absolute;
+            font-size: 22px;
+            font-weight: bold;
+            transform: translate(-50%, -50%);
+        }
+
+        .n1  { top: 20%; left: 70%; }
+        .n2  { top: 30%; left: 85%; }
+        .n3  { top: 50%; left: 92%; }
+        .n4  { top: 70%; left: 85%; }
+        .n5  { top: 80%; left: 70%; }
+        .n6  { top: 88%; left: 50%; }
+        .n7  { top: 80%; left: 30%; }
+        .n8  { top: 70%; left: 15%; }
+        .n9  { top: 50%; left: 8%; }
+        .n10 { top: 30%; left: 15%; }
+        .n11 { top: 20%; left: 30%; }
+        .n12 { top: 12%; left: 50%; }
+
+        /* Date & Time Text */
+        .date-time {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="clock">
+    <div class="clock-face">
+        <!-- Numbers -->
+        <div class="number n1">1</div>
+        <div class="number n2">2</div>
+        <div class="number n3">3</div>
+        <div class="number n4">4</div>
+        <div class="number n5">5</div>
+        <div class="number n6">6</div>
+        <div class="number n7">7</div>
+        <div class="number n8">8</div>
+        <div class="number n9">9</div>
+        <div class="number n10">10</div>
+        <div class="number n11">11</div>
+        <div class="number n12">12</div>
+
+        <!-- Hands -->
+        <div class="hand hour-hand" id="hour-hand"></div>
+        <div class="hand minute-hand" id="minute-hand"></div>
+        <div class="hand second-hand" id="second-hand"></div>
+    </div>
+</div>
+
+<!-- Date & Time Display -->
+<div class="date-time" id="date-time"></div>
+
+<script>
+    function setClock() {
+        const now = new Date();
+
+        const seconds = now.getSeconds();
+        const minutes = now.getMinutes();
+        const hours = now.getHours();
+
+        const secondDeg = (seconds / 60) * 360 - 90;
+        const minuteDeg = (minutes / 60) * 360 + (seconds / 60) * 6 - 90;
+        const hourDeg   = (hours % 12) * 30 + (minutes / 60) * 30 - 90;
+
+        document.getElementById("second-hand").style.transform = `rotate(${secondDeg}deg)`;
+        document.getElementById("minute-hand").style.transform = `rotate(${minuteDeg}deg)`;
+        document.getElementById("hour-hand").style.transform = `rotate(${hourDeg}deg)`;
+
+        // Day, Date, Year, AM/PM
+        const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+        const dayName = days[now.getDay()];
+        const date = now.getDate();
+        const month = now.getMonth() + 1; // Months are 0-based
+        const year = now.getFullYear();
+        const ampm = hours >= 12 ? "PM" : "AM";
+
+        document.getElementById("date-time").textContent =
+            `${dayName}, ${date}/${month}/${year} ${ampm}`;
+    }
+
+    setInterval(setClock, 1000);
+    setClock();
+</script>
+
+</body>
+</html>
